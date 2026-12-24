@@ -1,0 +1,28 @@
+:root {
+    --navy-blue: #01003F;
+}
+
+body{
+    background-color: white;
+}
+
+.navbar{
+    background-color: var(--navy-blue);
+}
+
+.navbar-brand, 
+.nav-link {
+    color: white;
+}
+
+.navbar-brand:hover, 
+.nav-link:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.nav-link.active{
+    background-color: white;
+    color: var(--navy-blue);
+    font-weight: bold;
+    border-radius: 7px;
+}
