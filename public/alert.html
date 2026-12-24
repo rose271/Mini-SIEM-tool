@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg">
       <div class="container-fluid">
         <a class="navbar-brand fw-bold" href="#">MINI SIEM</a>
@@ -46,8 +46,9 @@
       </div>
     </nav>
 
-    <main class="container my-4">
+    <main class="container my-4 flex-grow-1">
       <h4 class="fw-bold mb-4">Security Alerts</h4>
+      <!-- cards -->
       <div class="row g-3 row-cols-md-4 row-cols-sm-2 row-cols-1">
         <div class="col" id="critical">
           <div
@@ -66,7 +67,7 @@
             class="card d-flex flex-row justify-content-between align-items-center p-3 shadow-sm"
           >
             <div class="card-body p-0">
-              <h5 class="card-title  text-warning">● High</h5>
+              <h5 class="card-title text-warning">● High</h5>
               <span>SSH Brute Force</span><br />
               <small>89+ attempts from 2 IPs</small>
             </div>
@@ -98,7 +99,52 @@
           </div>
         </div>
       </div>
+      <!-- searchbar -->
+      <div class="search-bar mt-4">
+        <input
+          type="search"
+          id="search-input"
+          class="form-control"
+          placeholder="Search alert Search alert ID, title, IP address..."
+        />
+      </div>
+      <!-- table -->
+       <div class="table-div mt-3 shadow-sm">
+        <table class="table table-hover table-striped">
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>Severity</th>
+                    <th>Title</th>
+                    <th>Attaker IP</th>
+                    <th>Target</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- from js -->
+                 <tr>
+                    <td>Alert ID</th>
+                    <td>Severity</th>
+                    <td>Title</th>
+                    <td>Attaker IP</th>
+                    <td>Target</th>
+                </tr>
+                 <tr>
+                    <td>Alert ID</th>
+                    <td>Severity</th>
+                    <td>Title</th>
+                    <td>Attaker IP</th>
+                    <td>Target</th>
+                </tr>
+            </tbody>
+        </table>
+       </div>
     </main>
+    <!-- footer -->
+     <footer class="text-center">
+        <small>Copyrights &copy; 2026 MINI SIEM All rights reserved</small>
+     </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
   </body>
