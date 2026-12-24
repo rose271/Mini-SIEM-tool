@@ -1,4 +1,4 @@
-const nav = document.querySelector('nav')
+const nav = document.querySelector('nav');
 nav.addEventListener('click', ()=>{
     const clickedLink = event.target.closest('.nav-link');
     if(!clickedLink) return;
