@@ -1,0 +1,51 @@
+:root {
+    --navy-blue: #01003F;
+}
+
+body{
+    background-color: white;
+}
+
+.navbar{
+    background-color: var(--navy-blue);
+}
+
+.navbar-brand, 
+.nav-link {
+    color: white;
+}
+
+.navbar-brand:hover, 
+.nav-link:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.nav-link.active{
+    background-color: white;
+    color: var(--navy-blue);
+    font-weight: bold;
+    border-radius: 7px;
+}
+#critical .card{
+    background: rgba(255, 0, 0, 0.2) ;
+}
+#high .card{
+    background: rgba(255, 255, 0, 0.2) ;
+}
+#medium .card{
+    background: rgba(0, 247, 255, 0.2);
+}
+#low .card{
+    background: rgba(0, 128, 0, 0.2);
+}
+.card{
+    transition: transform 0.2s ease-out;
+}
+.card:hover{
+    transform: translateY(-4px);
+    border-color: rgba(0, 0, 0, 0.3);
+}
+
+.table-div{
+    background: #EDF5F6;
+}
