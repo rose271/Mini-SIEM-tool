@@ -8,6 +8,7 @@ nav.addEventListener("click", (e) => {
 });
 
 const tbody=document.querySelector('tbody');
+const searchInput=document.querySelector('#search-input');
 let alerts=[];
 
 fetch('/api/alerts')
@@ -62,3 +63,10 @@ function renderCards(rows)
         card.querySelector('.card-sub-text').textContent=n ? `${n} ${desc}`:`0 detected`;
     }
 }
+
+searchInput.addEventListener('input', ()=>{
+    const s=searchInput.value.toLowerCase().trim();
+    renderTable(alerts.filter(r=>
+        `${r.id} ${r.a_severity} ${r.a_title} ${r.a_src} ${r.a_dst}`.toLowerCase().includes(s)
+    ));
+})
