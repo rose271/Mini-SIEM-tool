@@ -98,10 +98,7 @@ for (const list of Object.values(groupBysource(packets))) {
                 details: { distinctPorts: ports.size, windowSec: portscan.windowsec },
             };
             alert.push(active);
-        } else if (ports.size > active.details.distinctPorts) {
-            active.details.distinctPorts = ports.size;
-            active.severity = ports.size > 3 ? 'Medium' : 'Normal';
-        }
+        } 
     }
 }
     return alert;
@@ -122,7 +119,6 @@ async function saveAlerts(alerts) {
                     a.dst,
                     a.type,
                     a.severity,
-                    a.details
                 ]
             );
 
