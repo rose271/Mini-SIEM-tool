@@ -94,7 +94,7 @@ for (const list of Object.values(groupBysource(packets))) {
                 src: win[0].src,
                 dst: win[0].dst,
                 type: 'PORT_SCAN',
-                severity: ports.size > 3 ? 'Medium' : 'Normal',
+                severity : ports.size < 4 ? 'Medium' : 'High',
                 details: { distinctPorts: ports.size, windowSec: portscan.windowsec },
             };
             alert.push(active);
@@ -111,8 +111,8 @@ async function saveAlerts(alerts) {
         for (const a of alerts) {
             const [result] = await pool.execute(
                 `INSERT IGNORE INTO alerts
-                (a_time, a_src, a_dst, a_title, a_severity, a_details)
-                VALUES (FROM_UNIXTIME(?), ?, ?, ?, ?, ?)`,
+                (a_time, a_src, a_dst, a_title, a_severity)
+                VALUES (FROM_UNIXTIME(?), ?, ?, ?, ?)`,
                 [
                     a.a_time,
                     a.src,
