@@ -20,7 +20,22 @@ fetch('/api/alerts')
         alerts=rows;
         console.log('successfully fetched alerts', alerts);
         //rendering functions
+        renderTable(rows);
     })
     .catch((err)=>{
         console.error('Failed to fetch alerts',err);
     });
+
+function renderTable(rows)
+{
+    tbody.innerHTML = rows.length ? rows.map((r)=> 
+                    `<tr>
+                            <td>ALT-${r.id}</td>
+                            <td><span class="badge bg-secondary">${r.a_severity}</span></td>
+                            <td>${r.a_title}</td>
+                            <td>${r.a_src}</td>
+                            <td>${r.a_dst}</td>
+                        </tr>`
+                    ).join("") : `<tr><td colspan="5" class="text-center">No alerts</td></tr>`;
+       
+}
