@@ -21,6 +21,7 @@ fetch('/api/alerts')
         console.log('successfully fetched alerts', alerts);
         //rendering functions
         renderTable(rows);
+        renderCards(rows);
     })
     .catch((err)=>{
         console.error('Failed to fetch alerts',err);
@@ -38,4 +39,26 @@ function renderTable(rows)
                         </tr>`
                     ).join("") : `<tr><td colspan="5" class="text-center">No alerts</td></tr>`;
        
+}
+const info={
+    Critical:   "Severe Intrusion Detected",
+    High:       "Severe Intrusion Detected",
+    Medium:     "Suspicious Activity Detected",
+    Low:        "no low alerts Detected"
+}
+// const sevKey=(s)=> (s||"low").toLowerCase();
+function renderCards(rows)
+{
+    const counts = {Critical:0, High:0, Medium:0, Low: 0};
+    rows.forEach(r => {
+        return counts[(r.a_severity || 'Low')]++;
+    });
+    for(const [label, desc] of Object.entries(info)){
+        const key=label.toLowerCase();
+        const card=document.querySelector(`#${key}`);
+        const n=counts[label];
+        card.querySelector('.card-count').textContent=n;
+        card.querySelector('.card-title-text').textContent=n ? `${label} Alerts`:`No ${label} alerts`;
+        card.querySelector('.card-sub-text').textContent=n ? `${n} ${desc}`:`0 detected`;
+    }
 }
